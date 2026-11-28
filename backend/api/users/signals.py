@@ -1,15 +1,12 @@
+from books.models import Cart
+from django.conf import settings
 from django.db.models.signals import post_migrate, post_save
 from django.dispatch import receiver
-from django.conf import settings
+
 from users.apps import UsersConfig
-from django.core.exceptions import MultipleObjectsReturned
-from users.post_migration import create_superuser
 from users.emails import send_verification_email
 from users.models import User
-from books.models import Cart
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
-from django.contrib.auth.tokens import PasswordResetTokenGenerator
+from users.post_migration import create_superuser
 from users.utils import generate_uid_and_token
 
 

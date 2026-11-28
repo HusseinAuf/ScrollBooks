@@ -1,4 +1,4 @@
-from typing import Any, Optional
+from typing import Any, ClassVar, Optional
 
 from core.models import BaseModel
 from django.contrib.auth.models import (
@@ -81,7 +81,7 @@ class User(AbstractBaseUser, PermissionsMixin, BaseModel):
     USERNAME_FIELD = "email"
 
     class Meta:
-        ordering = ["-created"]
+        ordering: ClassVar[list[str]] = ["-created"]
 
     @property
     def is_author(self) -> bool:

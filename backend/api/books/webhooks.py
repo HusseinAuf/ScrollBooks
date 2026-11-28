@@ -1,9 +1,14 @@
+import logging
+
 import stripe
-from books.models import Order, OrderItem, OrderStatus
 from django.conf import settings
 from django.db import transaction
 from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
+
+from books.models import Order, OrderStatus
+
+logger = logging.getLogger(__name__)
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -33,7 +38,7 @@ def stripe_webhook(request):
         session = event["data"]["object"]
         handle_payment_failed(session["id"])
     else:
-        print(f"Unhandled event type {event['type']}")
+        logger.info("Unhandled event type %s", event["type"])
 
     return HttpResponse(status=200)
 

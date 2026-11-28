@@ -1,6 +1,8 @@
-from books.models import Book
-from django.utils.translation import gettext_lazy as _
+from typing import ClassVar
+
 from django_filters.rest_framework import FilterSet, filters
+
+from books.models import Book
 
 
 class BookFilter(FilterSet):
@@ -12,7 +14,7 @@ class BookFilter(FilterSet):
 
     class Meta:
         model = Book
-        fields = {
+        fields: ClassVar[dict[str, list[str]]] = {
             # "author__user__id": ["exact"],
             "language": ["exact"]
         }

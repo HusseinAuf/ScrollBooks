@@ -1,8 +1,7 @@
-from django.test import TestCase
-from django.db.utils import IntegrityError
-from users.models import User
 from books.models import Author
-from users.tests.factories import UserFactory
+from django.test import TestCase
+
+from users.models import User
 
 
 class UserModelTestCase(TestCase):

@@ -1,5 +1,6 @@
-from books.apps import BooksConfig
 from django.urls import include, path
+
+from books.apps import BooksConfig
 
 app_name = BooksConfig.name
 

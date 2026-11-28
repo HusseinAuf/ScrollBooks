@@ -1,22 +1,21 @@
 from decimal import Decimal
 
 import factory
-from books.models import Author, Book, CartItem, Order, Review
-from books.tests.factories import (
-    AuthorFactory,
-    BookFactory,
-    CartFactory,
-    CartItemFactory,
-    OrderFactory,
-    OrderItemFactory,
-    ReviewFactory,
-)
 from core.tests.tests import BaseAPITestCase
 from core.tests.utils import create_mock_image, create_mock_pdf_file
 from django.conf import settings
 from django.urls import reverse
 from rest_framework.test import APIClient
 from users.tests.factories import UserFactory
+
+from books.models import Author, Book, CartItem, Order, Review
+from books.tests.factories import (
+    AuthorFactory,
+    BookFactory,
+    CartItemFactory,
+    OrderItemFactory,
+    ReviewFactory,
+)
 
 
 class BaseBookAPITestCase(BaseAPITestCase):

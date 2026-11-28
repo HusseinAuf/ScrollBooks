@@ -1,31 +1,19 @@
-import factory
-from django.test import TestCase
-from django.db.utils import IntegrityError
-from users.models import User
-from books.models import (
-    Author,
-    Category,
-    Cart,
-    CartItem,
-    Order,
-    OrderItem,
-    Book,
-    BookCategory,
-    OrderStatus,
-    Review,
-)
 from decimal import Decimal
+
+from django.test import TestCase
+from users.tests.factories import UserFactory
+
+from books.models import (
+    Category,
+    OrderStatus,
+)
 from books.tests.factories import (
     AuthorFactory,
-    BookFactory,
-    CartFactory,
     CartItemFactory,
     OrderFactory,
     OrderItemFactory,
     ReviewFactory,
-    CategoryFactory,
 )
-from users.tests.factories import UserFactory
 
 
 class BaseTestCase(TestCase):

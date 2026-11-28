@@ -1,17 +1,21 @@
-from rest_framework import serializers
+from typing import ClassVar
+
+from books.models import Book
 from books.serializers import AuthorSerializer
-from users.models import User
+from core.utils import dynamic_exclude
+from django.conf import settings
+from django.contrib.auth.hashers import check_password
+from django.utils.functional import Promise
+from django.utils.translation import gettext_lazy as _
+from rest_framework import serializers
+from rest_framework_simplejwt.exceptions import InvalidToken
 from rest_framework_simplejwt.serializers import (
     TokenObtainPairSerializer,
     TokenRefreshSerializer,
 )
-from rest_framework_simplejwt.exceptions import InvalidToken
-from django.conf import settings
-from django.utils.translation import gettext_lazy as _
-from django.contrib.auth.hashers import check_password
+
+from users.models import User
 from users.utils import validate_onetime_token_and_get_user
-from core.utils import dynamic_exclude
-from books.models import Book
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -26,7 +30,7 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         exclude = dynamic_exclude(model, extra_fields=["favorite_books", "library"])
-        extra_kwargs = {
+        extra_kwargs: ClassVar[dict[str, dict[str, bool]]] = {
             "password": {"write_only": True},
         }
 
@@ -99,7 +103,7 @@ class ChangePasswordSerializer(serializers.Serializer):
 
 class BaseTokenObtainPairSerializer(TokenObtainPairSerializer):
     username_field = "email"
-    default_error_messages = {"no_active_account": _("Invalid email or password")}
+    default_error_messages: ClassVar[dict[str, Promise]] = {"no_active_account": _("Invalid email or password")}
 
     def validate(self, attrs):
         data = super().validate(attrs)

@@ -1,12 +1,11 @@
-from users.models import User
-from django.urls import reverse
-from django.utils.http import urlsafe_base64_encode
-from django.contrib.auth.tokens import PasswordResetTokenGenerator
-from django.utils.encoding import force_bytes
-from core.tests.tests import BaseAPITestCase
-from users.tests.factories import UserFactory
 from urllib.parse import urlencode
+
 from books.tests.factories import AuthorFactory
+from core.tests.tests import BaseAPITestCase
+from django.urls import reverse
+
+from users.models import User
+from users.tests.factories import UserFactory
 from users.utils import generate_uid_and_token
 
 

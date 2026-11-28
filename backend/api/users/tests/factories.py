@@ -1,6 +1,7 @@
 import factory
 from factory import Faker
 from factory.django import DjangoModelFactory
+
 from users.models import User
 
 

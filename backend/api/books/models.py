@@ -1,5 +1,5 @@
 from decimal import Decimal
-from typing import Literal
+from typing import ClassVar
 
 from core.models import BaseModel
 from core.utils import get_random_file_name
@@ -37,7 +37,7 @@ class Author(BaseModel):
     picture = models.ImageField(upload_to=get_author_picture_upload_path, blank=True, null=True)
 
     class Meta:
-        ordering = ["-created", "user"]
+        ordering: ClassVar[list[str]] = ["-created", "user"]
 
     def __str__(self) -> str:
         """Return string representation of the author.
@@ -87,7 +87,7 @@ class Category(BaseModel):
 
     class Meta:
         verbose_name_plural = "Categories"
-        ordering = ["-created", "name"]
+        ordering: ClassVar[list[str]] = ["-created", "name"]
 
     def __str__(self) -> str:
         return self.name
@@ -149,7 +149,7 @@ class Book(BaseModel):
     language = models.CharField(max_length=2, choices=BookLanguage.choices, default=BookLanguage.EN.value)
 
     class Meta:
-        ordering = ["-created", "title"]
+        ordering: ClassVar[list[str]] = ["-created", "title"]
 
     def __str__(self) -> str:
         """Return string representation of the book.
@@ -182,7 +182,7 @@ class Order(BaseModel):
     status = models.CharField(max_length=10, choices=OrderStatus.choices, default=OrderStatus.PENDING.value)
 
     class Meta:
-        ordering = ["-created"]
+        ordering: ClassVar[list[str]] = ["-created"]
 
     def total_price(self) -> Decimal:
         """Calculate total price of all items in the order.
@@ -207,7 +207,7 @@ class OrderItem(BaseModel):
     price = models.DecimalField(max_digits=10, decimal_places=2)  # Price at the time of purchase
 
     class Meta:
-        ordering = ["book"]
+        ordering: ClassVar[list[str]] = ["book"]
 
     def __str__(self):
         return f"{self.book.title} in Order {self.order.id}"
@@ -232,7 +232,7 @@ class Review(BaseModel):
 
     class Meta:
         unique_together = ("user", "book")
-        ordering = ["-created"]
+        ordering: ClassVar[list[str]] = ["-created"]
 
     def __str__(self) -> str:
         """Return string representation of the review.
@@ -283,7 +283,7 @@ class CartItem(BaseModel):
 
     class Meta:
         unique_together = ("cart", "book")
-        ordering = ["-created", "book"]
+        ordering: ClassVar[list[str]] = ["-created", "book"]
 
     def __str__(self) -> str:
         """Return string representation of the cart item.

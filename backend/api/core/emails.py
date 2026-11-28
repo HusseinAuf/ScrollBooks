@@ -2,9 +2,10 @@ import mimetypes
 from smtplib import SMTPException
 
 from celery import shared_task
-from core.utils import is_running_tests
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
+
+from core.utils import is_running_tests
 
 
 @shared_task
