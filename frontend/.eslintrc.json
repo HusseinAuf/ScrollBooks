@@ -12,7 +12,6 @@
   },
   "plugins": ["@typescript-eslint", "prettier"],
   "rules": {
-    // "linebreak-style": ["error", "windows"],
     "quotes": ["error", "double"],
     "prettier/prettier": "error"
   }

@@ -1,17 +1,16 @@
 import factory
-from factory import Faker, SubFactory, LazyFunction
+from factory import Faker, SubFactory
 from factory.django import DjangoModelFactory
 from users.tests.factories import UserFactory
+
 from books.models import (
     Author,
-    Category,
+    Book,
     Cart,
     CartItem,
+    Category,
     Order,
     OrderItem,
-    Book,
-    BookCategory,
-    OrderStatus,
     Review,
 )
 

@@ -1,7 +1,10 @@
+from typing import ClassVar
+
 from core.utils import dynamic_admin_readonly_fields
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.translation import gettext_lazy as _
+
 from users.models import User
 
 
@@ -61,7 +64,7 @@ class UserAdmin(BaseUserAdmin):
         "user_permissions",
     )
 
-    actions = ["activate_selected_users", "deactivate_selected_users"]
+    actions: ClassVar[list[str]] = ["activate_selected_users", "deactivate_selected_users"]
 
     def activate_selected_users(self, request, queryset):
         queryset.update(is_active=True)

@@ -1,16 +1,18 @@
 """Base view classes and mixins for REST API endpoints."""
-from collections import OrderedDict
-from typing import Any, Dict, Optional
 
-from core.paginations import BasePagination
-from core.permissions import BasePermissions
-from core.renderers import BaseBrowsableAPIRenderer, BaseJSONRenderer
+from collections import OrderedDict
+from typing import ClassVar
+
 from django.db.models import QuerySet
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import viewsets
 from rest_framework.exceptions import MethodNotAllowed
 from rest_framework.filters import OrderingFilter
 from rest_framework.response import Response
+
+from core.paginations import BasePagination
+from core.permissions import BasePermissions
+from core.renderers import BaseBrowsableAPIRenderer, BaseJSONRenderer
 
 
 class BaseViewSet(viewsets.ModelViewSet):
@@ -32,12 +34,12 @@ class BaseViewSet(viewsets.ModelViewSet):
     """
 
     model = None
-    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    filter_backends: ClassVar[list[type]] = [DjangoFilterBackend, OrderingFilter]
     pagination_class = BasePagination
-    permission_classes = [
+    permission_classes: ClassVar[list[type]] = [
         BasePermissions,
     ]
-    renderer_classes = [BaseJSONRenderer, BaseBrowsableAPIRenderer]
+    renderer_classes: ClassVar[list[type]] = [BaseJSONRenderer, BaseBrowsableAPIRenderer]
 
     def get_list_response(self, data: list, queryset: QuerySet) -> Response:
         """Create a list response with metadata.

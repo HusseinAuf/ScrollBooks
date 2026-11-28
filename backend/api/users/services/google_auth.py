@@ -1,10 +1,8 @@
 import requests
 from django.conf import settings
-from google.oauth2 import id_token
-from google.auth.transport import requests as google_requests
 from django.contrib.auth import get_user_model
-from rest_framework_simplejwt.tokens import RefreshToken
-from django.urls import reverse
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token
 
 User = get_user_model()
 

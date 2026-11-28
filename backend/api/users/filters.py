@@ -1,7 +1,8 @@
-from django.db.models import F, Q
-from django.utils.translation import gettext_lazy as _
+from typing import ClassVar
+
+from django.db.models import Q
 from django_filters.rest_framework import FilterSet, filters
-from rest_framework.serializers import ValidationError
+
 from users.models import User
 
 
@@ -11,7 +12,7 @@ class UserFilter(FilterSet):
 
     class Meta:
         model = User
-        fields = {}
+        fields: ClassVar[dict[str, list[str]]] = {}
 
     def is_author_filter(self, queryset, name, value):
         if not value:

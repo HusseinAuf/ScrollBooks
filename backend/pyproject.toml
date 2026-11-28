@@ -35,13 +35,10 @@ drf-spectacular = "^0.28.0"
 
 [tool.poetry.group.dev.dependencies]
 django-debug-toolbar = "^5.1.0"
-isort = "^6.0.1"
-flake8 = "^7.1.2"
 django-extensions = "^3.2.3"
 pytest = "^8.3.5"
 pytest-django = "^4.10.0"
 factory-boy = "^3.3.3"
-black = "^25.1.0"
 pylint = "^3.3.6"
 pylint-django = "^2.6.1"
 pylint-celery = "^0.3"
@@ -53,20 +50,34 @@ safety = "^3.3.1"
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
-[tool.black]
+# Ruff configuration
+[tool.ruff]
 line-length = 120
-ensure_newline_before_comments = false
-target-version = ["py39"]
-include = '\.pyi?$'
-exclude = '''
-/(
-  | \.git
-  | \.mypy_cache
-  | \.venv
-  | dist
-  | migrations
-)/
-'''
+target-version = "py39"
+extend-exclude = ["migrations"]
+force-exclude = true
 
-[tool.isort]
-profile = 'black'
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # Import sorting
+    "B",    # Potential bugs
+    "UP",   # Python modernization
+    "DJ",   # Django-specific rules
+    "C4",   # Comprehension improvements
+    "SIM",  # Code simplification
+    "T20",  # Print statements
+    "RUF",  # Ruff-specific rules
+]
+
+ignore = [
+    "E501", # Line length
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+skip-magic-trailing-comma = false

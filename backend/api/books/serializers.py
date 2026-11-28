@@ -1,20 +1,22 @@
+from typing import ClassVar
+
 import stripe
+from core.serializers import BaseModelSerializer
+from core.utils import is_running_tests
+from django.conf import settings
+from django.db import transaction
+from rest_framework import serializers
+from rest_framework.exceptions import ValidationError
+
 from books.models import (
     Author,
     Book,
-    Cart,
     CartItem,
     Category,
     Order,
     OrderItem,
     Review,
 )
-from core.serializers import BaseModelSerializer
-from core.utils import get_object_or_none, is_running_tests
-from django.conf import settings
-from django.db import transaction
-from rest_framework import serializers
-from rest_framework.exceptions import ValidationError
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -23,7 +25,7 @@ class AuthorSerializer(BaseModelSerializer):
     class Meta:
         model = Author
         fields = "__all__"
-        read_only_fields = ["user"]
+        read_only_fields: ClassVar[list[str]] = ["user"]
 
 
 class CategorySerializer(BaseModelSerializer):
@@ -52,7 +54,7 @@ class BookSerializer(BaseModelSerializer):
     class Meta:
         model = Book
         fields = "__all__"
-        read_only_fields = ["author"]
+        read_only_fields: ClassVar[list[str]] = ["author"]
 
     def get_my_review(self, obj):
         """Combine comment and rating into a dictionary"""
@@ -74,7 +76,7 @@ class OrderSerializer(BaseModelSerializer):
     class Meta:
         model = Order
         fields = "__all__"
-        read_only_fields = ["user"]
+        read_only_fields: ClassVar[list[str]] = ["user"]
 
     def create(self, validated_data):
         user = self.get_current_user()
@@ -88,7 +90,7 @@ class OrderSerializer(BaseModelSerializer):
         if user.is_author and Book.objects.filter(author=user.author, id__in=book_ids).exists():
             raise ValidationError("some of the books are owned by you.")
 
-        books = [book for book in Book.objects.filter(id__in=book_ids)]
+        books = list(Book.objects.filter(id__in=book_ids))
         with transaction.atomic():
             # Create Order and OrderItems
             order = Order.objects.create(user=user)
@@ -134,7 +136,7 @@ class ReviewSerializer(BaseModelSerializer):
     class Meta:
         model = Review
         fields = "__all__"
-        read_only_fields = ["user", "book"]
+        read_only_fields: ClassVar[list[str]] = ["user", "book"]
 
 
 class CartItemSerializer(BaseModelSerializer):
@@ -143,4 +145,4 @@ class CartItemSerializer(BaseModelSerializer):
 
     class Meta:
         model = CartItem
-        fields = ["id", "book", "book_id"]
+        fields: ClassVar[list[str]] = ["id", "book", "book_id"]

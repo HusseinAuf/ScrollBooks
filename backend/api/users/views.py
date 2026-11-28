@@ -1,9 +1,5 @@
-from datetime import datetime
-from typing import Optional
+from typing import ClassVar
 
-import requests
-from books.models import Book
-from books.serializers import BookSerializer
 from core.renderers import BaseJSONRenderer
 from core.views import (
     BaseViewSet,
@@ -11,24 +7,17 @@ from core.views import (
     NonListableViewSet,
     NonRetrievableViewSet,
 )
-from django.conf import settings
-from django.contrib.auth.tokens import PasswordResetTokenGenerator
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
-from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
-from django.utils.translation import gettext_lazy as _
-from google.auth.transport.requests import Request as GoogleRequest
-from google.oauth2 import id_token
 from rest_framework import generics, status
 from rest_framework.decorators import action
 from rest_framework.permissions import AllowAny
 from rest_framework.renderers import BrowsableAPIRenderer
 from rest_framework.request import Request
 from rest_framework.response import Response
-from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.views import TokenRefreshView as JwtTokenRefreshView
+
 from users.authentication import set_jwt_cookies, unset_jwt_cookies
 from users.emails import send_reset_password_email, send_verification_email
 from users.filters import UserFilter
@@ -61,7 +50,7 @@ class UserViewSet(BaseViewSet, NonDeletableViewSet, NonListableViewSet, NonRetri
     queryset = model.objects.all()
     serializer_class = UserSerializer
     filterset_class = UserFilter
-    permission_classes = [UserPermissions]
+    permission_classes: ClassVar[list[type]] = [UserPermissions]
     permission_relation = "pk"
 
     def get_queryset(self):
@@ -106,9 +95,9 @@ class BaseUserGenericAPIView(generics.GenericAPIView):
     - Custom JSON renderers
     """
 
-    renderer_classes = [BaseJSONRenderer, BrowsableAPIRenderer]
-    permission_classes = [AllowAny]
-    authentication_classes = []
+    renderer_classes: ClassVar[list[type]] = [BaseJSONRenderer, BrowsableAPIRenderer]
+    permission_classes: ClassVar[list[type]] = [AllowAny]
+    authentication_classes: ClassVar[list[type]] = []
 
     def get_queryset(self):
         """Get all users from the database.

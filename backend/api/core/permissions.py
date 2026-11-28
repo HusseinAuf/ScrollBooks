@@ -5,9 +5,7 @@ class BasePermissions(permissions.DjangoModelPermissions):
     def has_permission(self, request, view):
         if request.method in permissions.SAFE_METHODS:
             return True
-        if not request.user or (not request.user.is_authenticated and self.authenticated_users_only):
-            return False
-        return True
+        return bool(request.user) and (request.user.is_authenticated or not self.authenticated_users_only)
 
     def has_object_permission(self, request, view, obj):
         if request.method in permissions.SAFE_METHODS:

@@ -1,3 +1,5 @@
+from django.contrib import admin
+
 from books.models import (
     Author,
     Book,
@@ -8,7 +10,6 @@ from books.models import (
     OrderItem,
     Review,
 )
-from django.contrib import admin
 
 
 @admin.register(Book)

@@ -1,11 +1,11 @@
 import logging
 import os
 import uuid
+from collections.abc import Iterable
 
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils.crypto import get_random_string
-from django.utils.translation import gettext_lazy as _
 
 # Setup logging
 logger = logging.getLogger(__name__)
@@ -17,7 +17,7 @@ def get_random_file_name(filename):
     return f"{uuid.uuid4()}{ext}"
 
 
-def dynamic_exclude(model, fields_to_keep: list = [], extra_fields: list = []):
+def dynamic_exclude(model, fields_to_keep: Iterable[str] = (), extra_fields: Iterable[str] = ()):
     fields_set = set({"groups", "user_permissions"})
     fields_set = fields_set.union(extra_fields)
     fields_set = fields_set.difference(fields_to_keep)
@@ -25,7 +25,7 @@ def dynamic_exclude(model, fields_to_keep: list = [], extra_fields: list = []):
     return tuple(fields_to_exclude)
 
 
-def dynamic_admin_readonly_fields(model, fields_to_keep: list = [], extra_fields: list = []):
+def dynamic_admin_readonly_fields(model, fields_to_keep: Iterable[str] = (), extra_fields: Iterable[str] = ()):
     fields_set = set({"id", "created", "modified"})
     fields_set = fields_set.union(extra_fields)
     fields_set = fields_set.difference(fields_to_keep)
@@ -44,10 +44,12 @@ def generate_random_numbers(length_of_numbers):
     return get_random_string(length_of_numbers, allowed_chars="0123456789")
 
 
-def render_to_string_global_context(template_name, context={}, request=None, using=None):
+def render_to_string_global_context(template_name, context=None, request=None, using=None):
     """
     add general context to the template
     """
+    if context is None:
+        context = {}
     context = {**context, **settings.GLOBAL_CONTEXT}
     return render_to_string(template_name, context, request, using)
 

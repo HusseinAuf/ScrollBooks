@@ -1,5 +1,10 @@
-from users.models import User
+import logging
+
 from django.conf import settings
+
+from users.models import User
+
+logger = logging.getLogger(__name__)
 
 
 def create_superuser():
@@ -9,4 +14,4 @@ def create_superuser():
         email=settings.DJANGO_SUPERUSER_EMAIL,
         password=settings.DJANGO_SUPERUSER_PASSWORD,
     )
-    print("Superuser created")
+    logger.info("Superuser created")

@@ -1,4 +1,5 @@
 import io
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 

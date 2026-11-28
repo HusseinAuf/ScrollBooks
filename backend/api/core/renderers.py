@@ -37,7 +37,7 @@ class BaseJSONRenderer(JSONRenderer):
             "message": "Success",
             "meta": None,
             "pagination": None,
-            "data": list(),
+            "data": [],
         }
         if isinstance(data, dict):  # If data is a dict, then it may contain pagination or any other metadata
             success_response["message"] = (
@@ -74,16 +74,16 @@ class BaseJSONRenderer(JSONRenderer):
         status_code = self.get_status_code(renderer_context)
 
         if status_code == status.HTTP_204_NO_CONTENT:  # Do not return any data for 204 responses (delete)
-            return super(BaseJSONRenderer, self).render(data, accepted_media_type, renderer_context)
+            return super().render(data, accepted_media_type, renderer_context)
 
         if status_code >= status.HTTP_400_BAD_REQUEST:
-            return super(BaseJSONRenderer, self).render(
+            return super().render(
                 self.get_error_response(data, status_code),
                 accepted_media_type,
                 renderer_context,
             )
 
-        return super(BaseJSONRenderer, self).render(
+        return super().render(
             self.get_success_response(data, status_code),
             accepted_media_type,
             renderer_context,

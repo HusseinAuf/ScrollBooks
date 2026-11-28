@@ -1,5 +1,8 @@
-from books.models import Category
-from books.models import BookCategory
+import logging
+
+from books.models import BookCategory, Category
+
+logger = logging.getLogger(__name__)
 
 
 def create_book_categries():
@@ -9,4 +12,4 @@ def create_book_categries():
         if created:
             created_count += 1
     if created_count:
-        print(f"{created_count} categories created")
+        logger.info("%s categories created", created_count)

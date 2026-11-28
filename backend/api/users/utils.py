@@ -1,18 +1,18 @@
-from django.utils.http import urlsafe_base64_decode
 from django.contrib.auth.tokens import PasswordResetTokenGenerator
-from rest_framework import serializers
-from users.models import User
 from django.utils.encoding import force_bytes
-from django.utils.http import urlsafe_base64_encode
+from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from rest_framework import serializers
 from rest_framework_simplejwt.tokens import RefreshToken
+
+from users.models import User
 
 
 def validate_onetime_token_and_get_user(uidb64, token):
     try:
         user_id = urlsafe_base64_decode(uidb64).decode()
         user = User.objects.get(pk=user_id)
-    except Exception:
-        raise serializers.ValidationError("Invalid User id")
+    except Exception as exc:
+        raise serializers.ValidationError("Invalid User id") from exc
     if not PasswordResetTokenGenerator().check_token(user, token):
         raise serializers.ValidationError("Invalid token")
     return user

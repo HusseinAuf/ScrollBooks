@@ -1,29 +1,8 @@
 """Book store API views for managing books, authors, orders, and reviews."""
+
 from collections import OrderedDict
-from typing import Optional
 
 import stripe
-from books.filters import BookFilter
-from books.models import (
-    Author,
-    Book,
-    Cart,
-    CartItem,
-    Category,
-    Order,
-    OrderItem,
-    OrderStatus,
-    Review,
-)
-from books.serializers import (
-    AuthorSerializer,
-    BookSerializer,
-    CartItemSerializer,
-    CategorySerializer,
-    OrderSerializer,
-    ReviewSerializer,
-)
-from core.permissions import BasePermissions
 from core.utils import get_object_or_none
 from core.views import (
     BaseViewSet,
@@ -34,15 +13,27 @@ from core.views import (
     NonUpdatableViewSet,
 )
 from django.conf import settings
-from django.db import transaction
 from django.db.models import Avg, Count, Exists, OuterRef, QuerySet, Subquery, Value
 from django.db.models.functions import Coalesce
-from django.shortcuts import render
-from rest_framework.decorators import action
-from rest_framework.exceptions import ValidationError
-from rest_framework.permissions import AllowAny
-from rest_framework.request import Request
 from rest_framework.response import Response
+
+from books.filters import BookFilter
+from books.models import (
+    Author,
+    Book,
+    CartItem,
+    Category,
+    Order,
+    Review,
+)
+from books.serializers import (
+    AuthorSerializer,
+    BookSerializer,
+    CartItemSerializer,
+    CategorySerializer,
+    OrderSerializer,
+    ReviewSerializer,
+)
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 

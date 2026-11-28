@@ -1,3 +1,6 @@
+from django.urls import include, path
+from rest_framework_nested.routers import DefaultRouter, NestedSimpleRouter
+
 from books.views import (
     AuthorViewSet,
     BookViewSet,
@@ -6,8 +9,6 @@ from books.views import (
     OrderViewSet,
     ReviewViewSet,
 )
-from django.urls import include, path
-from rest_framework_nested.routers import DefaultRouter, NestedSimpleRouter
 
 router = DefaultRouter()
 router.register(r"authors", AuthorViewSet, basename="author")
