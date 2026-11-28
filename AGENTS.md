@@ -22,7 +22,9 @@ Use pytest with pytest-django. Follow the existing `test_*.py` and `test_*` meth
 
 ## Commits and Pull Requests
 
-Use short, descriptive subjects such as `Update unit tests` or `chore: migrate development environment to WSL2`. In pull requests, explain the behavior change, list verification commands, link the issue when applicable, and include screenshots for visible UI changes.
+Codex-created commits must use the subject format `<type>(<optional scope>): <description>`. Omit the parentheses when there is no scope. Keep the description short and descriptive. Examples include `test(books): update unit tests` and `chore: migrate development environment to WSL2`.
+
+In pull requests, explain the behavior change, list verification commands, link the issue when applicable, and include screenshots for visible UI changes.
 
 ## Security
 
